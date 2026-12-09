@@ -29,7 +29,7 @@ All three engines built from source at pinned commits and served the same ternar
 - All prompts: temperature=0 (greedy), max_tokens=256 (except P3, which generated 129 before stopping), non-streaming, OpenAI-compatible `/v1/chat/completions`.
 - Each engine served the same grafted `model.gguf` at 12 threads, 4096 context.
 - Speculative decoding was off for openset-llm (no AVX-512 VNNI on this CPU).
-- Background load: `nim_gen.py` and `gmail-automator` running at <3% CPU combined; neo4j stopped before final runs.
+- Background load: other jobs were running on the machine during the runs (`nim_gen.py` and `gmail-automator` at <3% CPU combined; neo4j stopped before the final runs), so the absolute tok/s are a lower bound.
 
 ## Results
 
@@ -67,5 +67,4 @@ The README's headline 4–6× advantage numbers are measured on AVX-512 VNNI+VBM
 
 ## Files
 
-- `bench/arms-avx2.json` — bench arm configuration for this hardware
 - Full detail: https://gist.github.com/instax-dutta/c07799e630953e32d9aee343c6f4b29c
